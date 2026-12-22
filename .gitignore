@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+
+# Data and model files (data is tracked with DVC instead)
+/data/*
+!/data/*.dvc
+/checkpoints/
+/outputs/
+*.pt
+*.pth
+
+# Experiment tracking
+/mlruns/
+mlflow.db
