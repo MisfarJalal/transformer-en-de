@@ -1,0 +1,4 @@
+[core]
+    remote = homelab
+['remote "homelab"']
+    url = ssh://homelab/home/mj/dvc-storage/transformer-en-de
