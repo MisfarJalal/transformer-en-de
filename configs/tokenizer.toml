@@ -1,0 +1,5 @@
+vocab_size = 8000
+min_frequency = 2
+special_tokens = ["<pad>", "<unk>", "<bos>", "<eos>"]
+train_files = ["data/raw/train.jsonl"]
+output_path = "data/tokenizer/tokenizer.json"

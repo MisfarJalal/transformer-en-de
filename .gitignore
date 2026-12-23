@@ -9,8 +9,6 @@ __pycache__/
 .env
 
 # Data and model files (data is tracked with DVC instead)
-/data/*
-!/data/*.dvc
 /checkpoints/
 /outputs/
 *.pt
