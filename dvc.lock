@@ -1,0 +1,23 @@
+schema: '2.0'
+stages:
+  tokenizer:
+    cmd: uv run python scripts/train_tokenizer.py
+    deps:
+    - path: configs/tokenizer.toml
+      hash: md5
+      md5: 8e9d1d096db1a4ff90bd378abb554a56
+      size: 175
+    - path: data/raw
+      hash: md5
+      md5: c7dda8dd9292b4decfc2e04aba646186.dir
+      size: 4680164
+      nfiles: 3
+    - path: scripts/train_tokenizer.py
+      hash: md5
+      md5: 91c8033809f265f43bbcaacafb19c2ed
+      size: 1775
+    outs:
+    - path: data/tokenizer/tokenizer.json
+      hash: md5
+      md5: ef7908a32f326ada87cf4efeba33526e
+      size: 544630

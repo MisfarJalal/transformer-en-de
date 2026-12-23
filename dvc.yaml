@@ -1,0 +1,9 @@
+stages:
+  tokenizer:
+    cmd: uv run python scripts/train_tokenizer.py
+    deps:
+    - configs/tokenizer.toml
+    - data/raw
+    - scripts/train_tokenizer.py
+    outs:
+    - data/tokenizer/tokenizer.json
