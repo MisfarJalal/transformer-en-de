@@ -7,3 +7,9 @@ stages:
     - scripts/train_tokenizer.py
     outs:
     - data/tokenizer/tokenizer.json
+  download:
+    cmd: uv run python scripts/download_data.py
+    deps:
+    - scripts/download_data.py
+    outs:
+    - data/raw

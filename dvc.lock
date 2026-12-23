@@ -21,3 +21,16 @@ stages:
       hash: md5
       md5: ef7908a32f326ada87cf4efeba33526e
       size: 544630
+  download:
+    cmd: uv run python scripts/download_data.py
+    deps:
+    - path: scripts/download_data.py
+      hash: md5
+      md5: ed491dd550b85a983cfa9fdc7713d932
+      size: 593
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: c7dda8dd9292b4decfc2e04aba646186.dir
+      size: 4680164
+      nfiles: 3
