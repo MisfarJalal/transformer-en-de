@@ -14,6 +14,7 @@ from transformer.decoding import load_model, translate
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", default="validation")
+    parser.add_argument("--model", default="models/best.pt")
     args = parser.parse_args()
 
     with open(f"data/raw/{args.split}.jsonl", encoding="utf-8") as handle:
@@ -22,7 +23,7 @@ def main() -> None:
     references = [p["de"] for p in pairs]
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    model = load_model("models/best.pt", device)
+    model = load_model(args.model, device)
     tokenizer = Tokenizer.from_file("data/tokenizer/tokenizer.json")
 
     results = {"copy the English": sources}
@@ -39,7 +40,7 @@ def main() -> None:
     folder.mkdir(parents=True, exist_ok=True)
     report = {"scores": scores, "source": sources, "reference": references}
     report |= {"greedy": results["greedy"], "beam": results["beam 4"]}
-    path = folder / f"{args.split}.json"
+    path = folder / f"{Path(args.model).parent.name}-{args.split}.json"
     path.write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
 
 
