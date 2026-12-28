@@ -24,6 +24,7 @@ build-backend = "uv_build"
 dev = [
     "dvc>=3.67.1",
     "dvc-ssh>=4.3.0",
+    "mlflow>=3.19.0",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
