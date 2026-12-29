@@ -1,5 +1,5 @@
 seed = 111219
-epochs = 30
+epochs = 45
 max_tokens = 4096
 warmup_steps = 2000
 checkpoint_every = 200
@@ -10,4 +10,4 @@ d_model = 256
 num_heads = 8
 num_layers = 3
 d_ff = 1024
-dropout = 0.1
+dropout = 0.3
